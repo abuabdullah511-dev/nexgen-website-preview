@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Service · NexGen Strategy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%230B1F3A'/%3E%3Cpath d='M9 39V9h7l16 20V9h7v30h-7L16 19v20H9z' fill='%23fff'/%3E%3Cpolygon points='32,9 39,9 39,16' fill='%23C8A464'/%3E%3C/svg%3E">
+</head>
+<body>
+<div id="hdr"></div>
+<main id="page"></main>
+<div id="ftr"></div>
+<script src="assets/site.js"></script>
+<script>
+initShell();
+const id=new URLSearchParams(location.search).get('id');
+const s=SERVICES.find(x=>x.id===id)||SERVICES[0];
+document.title=`${s.name} · NexGen Strategy`;
+const others=SERVICES.filter(x=>x.id!==s.id).slice(0,3);
+document.getElementById('page').innerHTML=`
+<section class="s-hero">
+ <div class="blur" style="position:absolute;width:520px;height:520px;right:-140px;top:-200px;background:radial-gradient(closest-side,rgba(200,164,100,.25),transparent)"></div>
+ <div class="wrap" style="position:relative">
+  <div class="crumbs"><a href="index.html">Home</a> / <a href="index.html#services">Services</a> / ${s.name}</div>
+  <span class="eyebrow">${s.group}</span>
+  <h1>${s.hero}</h1>
+  <p>${s.lead}</p>
+  <div style="display:flex;gap:14px;flex-wrap:wrap"><a class="btn btn-brass" href="#" data-quote="${s.name}">Request a proposal ${I.arrow}</a><a class="btn btn-ghost" href="#how">How it works</a></div>
+ </div>
+</section>
+<section><div class="wrap s-grid">
+ <div>
+  <div class="s-block reveal"><span class="eyebrow dark">The problem</span><h2 style="margin-top:12px">Why this matters now</h2><p>${s.problem}</p></div>
+  <div class="s-block reveal"><span class="eyebrow dark">What you get</span><h2 style="margin-top:12px">Deliverables</h2><div class="deliv">${s.deliver.map(d=>`<div><b>${d[0]}</b><span>${d[1]}</span></div>`).join('')}</div></div>
+  <div class="s-block reveal" id="how"><span class="eyebrow dark">How it works</span><h2 style="margin-top:12px">Four steps, one team</h2><div class="steps">${s.steps.map(d=>`<div><div><b>${d[0]}</b><span>${d[1]}</span></div></div>`).join('')}</div></div>
+  <div class="s-block reveal faq"><span class="eyebrow dark">Questions</span><h2 style="margin-top:12px">Frequently asked</h2>${s.faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div>
+ </div>
+ <aside class="aside reveal">
+  <div class="ic" style="width:54px;height:54px;border-radius:14px;background:var(--ivory);color:var(--harbour);display:grid;place-items:center;margin-bottom:18px"><span style="width:26px;height:26px;display:block">${I[s.icon]}</span></div>
+  <h4>${s.name}</h4><p>${s.short}</p>
+  <a class="btn btn-primary" href="#" data-quote="${s.name}">Request a proposal</a>
+  <a class="btn btn-ghost dark" href="mailto:${EMAIL}?subject=${encodeURIComponent(s.name)}">Email an expert</a>
+  <ul>${s.facts.map(f=>`<li><span>${f[0]}</span><b>${f[1]}</b></li>`).join('')}</ul>
+ </aside>
+</div></section>
+<section style="background:var(--ivory)"><div class="wrap">
+ <div class="sec-head"><div><span class="eyebrow dark">Related services</span><h2>Often combined with</h2></div><a class="btn btn-ghost dark" href="index.html#services">All services</a></div>
+ <div class="related">${others.map(o=>`<a class="svc reveal" href="service.html?id=${o.id}"><div class="ic">${I[o.icon]}</div><h3>${o.name}</h3><p>${o.short}</p><span class="more">More ${I.arrow}</span></a>`).join('')}</div>
+</div></section>`;
+initReveal();
+</script>
+</body>
+</html>
